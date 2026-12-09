@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { unlock } from './_caseStudy'
+import { unlock } from './_caseStudy.js'
 
 function getClientIp(req: VercelRequest): string {
   const fwd = req.headers['x-forwarded-for']
