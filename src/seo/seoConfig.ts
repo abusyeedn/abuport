@@ -122,6 +122,8 @@ export const ROUTE_SEO: Record<string, SeoEntry> = {
       'Redesigned conceptual projects and take-home assignments by Abusyeed, product designer based in Chennai, India.',
   },
   '/mentors': MENTORS_SEO,
+  // Private case study behind an access code - kept out of search results.
+  '/case/rules-builder': { ...DEFAULT_SEO, title: 'Case study | Abusyeed', noindex: true },
   '/timeline': TIMELINE_SEO,
   '/brand-guide': {
     title: 'Brand Guide | Abusyeed',

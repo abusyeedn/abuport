@@ -24,13 +24,15 @@ export type WorkCardProps = {
    *  shorter tile (e.g. enlarged single-column grids where 4:3 reads as an
    *  oversized square). */
   imageAspect?: string
+  /** Shows a lock badge on the thumbnail - the case study behind it asks for an access code. */
+  locked?: boolean
 }
 
 // "Selected work" card - gradient-framed thumbnail treatment inspired by
 // michaeltsirakis.com's portfolio grid, rebuilt with this project's own tokens.
 // Motion: scroll-triggered staggered entrance (harshgond) + hover lift with
 // an image zoom on the thumbnail (michaeltsirakis).
-export default function WorkCard({ image, tag, period, title, description, points, onClick, dark = false, index = 0, hoverLabel = 'Read case study', imageFit = 'cover', imageAspect = '4 / 3' }: WorkCardProps) {
+export default function WorkCard({ image, tag, period, title, description, points, onClick, dark = false, index = 0, hoverLabel = 'Read case study', imageFit = 'cover', imageAspect = '4 / 3', locked = false }: WorkCardProps) {
   return (
     <motion.button
       onClick={onClick}
@@ -84,6 +86,18 @@ export default function WorkCard({ image, tag, period, title, description, point
             transition={{ duration: 0.9, ease: MOTION.easeArray }}
             style={{ width: '100%', height: '100%', objectFit: imageFit, display: 'block' }}
           />
+        )}
+        {locked && (
+          <span
+            style={{
+              position: 'absolute', top: 14, right: 14, display: 'inline-flex', alignItems: 'center', gap: 6,
+              padding: '6px 12px', borderRadius: 999, background: 'rgba(255,255,255,0.95)', color: '#0f172a',
+              fontFamily: FONTS.body, fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.02em',
+              boxShadow: '0 2px 8px rgba(15,23,42,0.12)',
+            }}
+          >
+            <Icon icon="solar:lock-outline" width={14} /> Locked
+          </span>
         )}
         {/* "View case study" - fades in over the blurred/dimmed image on hover,
             michaeltsirakis.com's card-hover pattern */}

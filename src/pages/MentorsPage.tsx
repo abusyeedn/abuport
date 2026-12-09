@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Icon } from '@iconify/react'
 import { FONTS, MOTION, MOBILE_TYPE } from '../theme'
-import { MENTORS } from '../data/mentors'
+import { MENTORS, type Mentor, type MentorCategory } from '../data/mentors'
 import { useBreakpoint } from '../hooks/useBreakpoint'
 
 const PAGE_BG = '#F8F6F3'
@@ -25,6 +25,10 @@ function shuffled<T>(arr: T[]): T[] {
 
 export default function MentorsPage() {
   const [mentors] = useState(() => shuffled(MENTORS))
+  const sections: { key: MentorCategory; title: string; people: Mentor[] }[] = [
+    { key: 'design', title: 'Design', people: mentors.filter((m) => m.category === 'design') },
+    { key: 'product', title: 'Product', people: mentors.filter((m) => m.category === 'product') },
+  ]
   const { isMobile } = useBreakpoint()
   return (
     <div style={{ minHeight: '100vh', width: '100%', background: PAGE_BG }}>
@@ -39,14 +43,19 @@ export default function MentorsPage() {
             Mentors
           </h1>
           <p style={{ margin: '1rem auto 0', fontFamily: FONTS.body, fontSize: '1rem', lineHeight: 1.6, color: '#5c6b64', maxWidth: 560 }}>
-            I follow them, watch their videos, and some I've met personally. That's how I've learned design from them.
+            I follow them, watch their videos, and some I've met personally. That's how I've learned design and product from them.
           </p>
         </motion.div>
 
+        {sections.filter((section) => section.people.length > 0).map((section) => (
+        <section key={section.key} style={{ marginBottom: '5rem' }}>
+        <h2 style={{ margin: '0 0 2.5rem', fontFamily: FONTS.body, fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#077a4b', textAlign: 'center' }}>
+          {section.title}
+        </h2>
         <div
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '3rem 1.5rem', justifyItems: 'center' }}
         >
-          {mentors.map((mentor, i) => (
+          {section.people.map((mentor, i) => (
             <motion.a
               key={mentor.name + i}
               href={mentor.url}
@@ -90,6 +99,8 @@ export default function MentorsPage() {
             </motion.a>
           ))}
         </div>
+        </section>
+        ))}
       </div>
     </div>
   )

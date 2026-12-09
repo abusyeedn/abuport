@@ -15,6 +15,16 @@ export const NEW_EVENT_SEEN_KEY = 'abu-portfolio:timeline-new-seen'
 
 export const EVENTS: EventPhoto[] = [
   {
+    src: '/gallery/design-x-ai-meetup-4.jpg',
+    caption: 'Design x AI Meetup 4.0',
+    description: '**Mubarak** spoke on why a company needs a designer, and **Vadivel** and **Afsar** on how to avoid AI slop in design.',
+  },
+  {
+    src: '/gallery/grabchai-chennai-oct-2026.jpg',
+    caption: 'GrabChai Chennai - October Edition',
+    description: 'The Product Folks meetup with Ford. **Shyam Musuvathi** (Ex Director of Product Management, Freshworks) on product strategy for enterprise information retrieval, and **David Rajan Nellickal** (Product Leader, Ford Business Solutions India) on building zero-cost agentic workflows.',
+  },
+  {
     src: '/gallery/IMG_0473.jpeg',
     caption: 'Design x AI Meetup',
     description: 'Hosted at Kissflow by **Vadivel** (Director of Product Design), **Bala**, and **Mubarak** and their team, on building AI agents to make better design and prompting techniques to save tokens.',

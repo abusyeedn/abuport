@@ -1548,7 +1548,7 @@ const READING_WIDTH = 900
 // per-element math needed.
 const READING_PAD_X = "1rem"
 
-export function CaseStudyPanel({ card, onClose }: { card: CardData; onClose: () => void }) {
+export function CaseStudyPanel({ card, onClose, eyebrow = "Kynhood" }: { card: CardData; onClose: () => void; /** Small label above the title in the hero - defaults to "Kynhood"; other companies/domains pass their own. */ eyebrow?: string }) {
   const navigate = useNavigate()
   const zoomScale = useZoomScale()
   const { isMobile, isTablet } = useBreakpoint()
@@ -1690,7 +1690,7 @@ export function CaseStudyPanel({ card, onClose }: { card: CardData; onClose: () 
           <div style={{ width: "100%", background: `linear-gradient(160deg, #043d33 0%, #077a4b 45%, ${card.accent} 130%)`, padding: isMobile ? "2.5rem 1.25rem 3rem" : "3rem 2.5rem 4rem" }}>
             <div style={{ maxWidth: READING_WIDTH, margin: "0 auto" }}>
               <span style={{ fontFamily: FONTS.body, fontSize: "0.8rem", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(255,255,255,0.65)" }}>
-                Kynhood {card.meta?.[0] ? `· ${card.meta[0].value}` : ""}
+                {eyebrow} {card.meta?.[0] ? `· ${card.meta[0].value}` : ""}
               </span>
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}

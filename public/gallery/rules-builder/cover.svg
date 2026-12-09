@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="'DM Sans', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8f2ec"/>
+      <stop offset="1" stop-color="#cfe3d8"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#0b3d2a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+
+  <!-- Rule builder card -->
+  <g filter="url(#shadow)">
+    <rect x="90" y="80" width="800" height="740" rx="22" fill="#ffffff"/>
+  </g>
+  <text x="140" y="148" font-size="30" font-weight="700" fill="#14201a">New rule</text>
+  <rect x="740" y="118" width="102" height="40" rx="20" fill="#eef3f0"/>
+  <text x="765" y="145" font-size="19" fill="#4b5d54">Draft</text>
+
+  <text x="140" y="205" font-size="17" font-weight="600" fill="#6a7a72">Rule name</text>
+  <rect x="140" y="218" width="340" height="52" rx="10" fill="#f7f9f8" stroke="#d5dfda"/>
+  <text x="162" y="252" font-size="21" fill="#14201a">Needs review</text>
+  <text x="520" y="205" font-size="17" font-weight="600" fill="#6a7a72">Tag</text>
+  <rect x="520" y="218" width="330" height="52" rx="10" fill="#f7f9f8" stroke="#d5dfda"/>
+  <rect x="536" y="230" width="150" height="30" rx="15" fill="#d9efe3"/>
+  <text x="556" y="251" font-size="17" font-weight="600" fill="#0b5c3b">needs-review</text>
+
+  <!-- IF group -->
+  <text x="140" y="332" font-size="17" font-weight="700" letter-spacing="1.5" fill="#077a4b">IF</text>
+  <rect x="140" y="348" width="710" height="236" rx="14" fill="#fbfcfb" stroke="#d5dfda"/>
+
+  <rect x="162" y="370" width="200" height="48" rx="10" fill="#ffffff" stroke="#d5dfda"/>
+  <text x="182" y="401" font-size="19" fill="#14201a">Reason</text>
+  <rect x="376" y="370" width="170" height="48" rx="10" fill="#ffffff" stroke="#d5dfda"/>
+  <text x="396" y="401" font-size="19" fill="#14201a">is any of</text>
+  <rect x="560" y="370" width="270" height="48" rx="10" fill="#ffffff" stroke="#d5dfda"/>
+  <rect x="574" y="380" width="64" height="28" rx="14" fill="#eef3f0"/>
+  <text x="590" y="400" font-size="16" fill="#35463d">A1</text>
+  <rect x="648" y="380" width="64" height="28" rx="14" fill="#eef3f0"/>
+  <text x="664" y="400" font-size="16" fill="#35463d">B7</text>
+
+  <rect x="162" y="434" width="64" height="30" rx="15" fill="#e4ece7"/>
+  <text x="178" y="455" font-size="15" font-weight="700" fill="#4b5d54">AND</text>
+
+  <rect x="162" y="478" width="200" height="48" rx="10" fill="#ffffff" stroke="#d5dfda"/>
+  <text x="182" y="509" font-size="19" fill="#14201a">Remark</text>
+  <rect x="376" y="478" width="170" height="48" rx="10" fill="#ffffff" stroke="#d5dfda"/>
+  <text x="396" y="509" font-size="19" fill="#14201a">is</text>
+  <rect x="560" y="478" width="270" height="48" rx="10" fill="#ffffff" stroke="#d5dfda"/>
+  <rect x="574" y="488" width="64" height="28" rx="14" fill="#eef3f0"/>
+  <text x="590" y="508" font-size="16" fill="#35463d">C3</text>
+
+  <text x="164" y="560" font-size="17" font-weight="600" fill="#077a4b">+ Add condition</text>
+
+  <!-- ELSE IF -->
+  <text x="140" y="634" font-size="17" font-weight="700" letter-spacing="1.5" fill="#077a4b">ELSE IF</text>
+  <rect x="140" y="650" width="710" height="70" rx="14" fill="#ffffff" stroke="#d5dfda" stroke-dasharray="7 7"/>
+  <text x="164" y="693" font-size="18" fill="#6a7a72">+ Add another group of conditions</text>
+
+  <!-- Buttons -->
+  <rect x="540" y="748" width="150" height="52" rx="12" fill="#ffffff" stroke="#c5d2cb"/>
+  <text x="577" y="781" font-size="19" font-weight="600" fill="#14201a">Save draft</text>
+  <rect x="706" y="748" width="144" height="52" rx="12" fill="#077a4b"/>
+  <text x="745" y="781" font-size="19" font-weight="600" fill="#ffffff">Activate</text>
+
+  <!-- Responses table card -->
+  <g filter="url(#shadow)">
+    <rect x="940" y="160" width="580" height="560" rx="22" fill="#ffffff"/>
+  </g>
+  <text x="984" y="224" font-size="26" font-weight="700" fill="#14201a">Responses</text>
+  <rect x="984" y="252" width="492" height="2" fill="#e3ebe6"/>
+  <text x="984" y="290" font-size="15" font-weight="700" letter-spacing="1" fill="#8a998f">LINE</text>
+  <text x="1150" y="290" font-size="15" font-weight="700" letter-spacing="1" fill="#8a998f">AMOUNT</text>
+  <text x="1290" y="290" font-size="15" font-weight="700" letter-spacing="1" fill="#8a998f">TAGS</text>
+
+  <g font-size="19" fill="#14201a">
+    <text x="984" y="352">L-0001</text><text x="1150" y="352" fill="#4b5d54">$120.00</text>
+    <rect x="1290" y="328" width="150" height="34" rx="17" fill="#d9efe3"/><text x="1311" y="351" font-size="16" font-weight="600" fill="#0b5c3b">needs-review</text>
+    <rect x="984" y="378" width="492" height="1" fill="#eef2ef"/>
+
+    <text x="984" y="428">L-0002</text><text x="1150" y="428" fill="#4b5d54">$85.50</text>
+    <text x="1290" y="428" fill="#b3beb7">-</text>
+    <rect x="984" y="454" width="492" height="1" fill="#eef2ef"/>
+
+    <text x="984" y="504">L-0003</text><text x="1150" y="504" fill="#4b5d54">$240.00</text>
+    <rect x="1290" y="480" width="150" height="34" rx="17" fill="#d9efe3"/><text x="1311" y="503" font-size="16" font-weight="600" fill="#0b5c3b">needs-review</text>
+    <rect x="984" y="530" width="492" height="1" fill="#eef2ef"/>
+
+    <text x="984" y="580">L-0004</text><text x="1150" y="580" fill="#4b5d54">$60.00</text>
+    <rect x="1290" y="556" width="118" height="34" rx="17" fill="#e8ecea"/><text x="1311" y="579" font-size="16" font-weight="600" fill="#4b5d54">duplicate</text>
+    <rect x="984" y="606" width="492" height="1" fill="#eef2ef"/>
+
+    <text x="984" y="656">L-0005</text><text x="1150" y="656" fill="#4b5d54">$310.25</text>
+    <text x="1290" y="656" fill="#b3beb7">-</text>
+  </g>
+
+  <!-- Link from rule to tagged rows -->
+  <path d="M890 330 C915 330 915 345 940 345" fill="none" stroke="#077a4b" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+</svg>

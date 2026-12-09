@@ -12,6 +12,7 @@ import MichaelFooter from './components/MichaelFooter'
 import { FONTS, MOTION } from './theme'
 import ChatWidget from './components/ChatWidget'
 import { useBreakpoint } from './hooks/useBreakpoint'
+import { GATED_CASE } from './data/gatedCase'
 import { getLenis } from './components/SmoothScroll'
 
 const CircularGallery = lazy(() => import('./components/CircularGallery'))
@@ -37,6 +38,8 @@ const GALLERY_ITEMS = [
   { image: '/gallery/home/gallery_8.jpg', text: 'لو في\nLaw Fi - If only' },
   { image: '/gallery/home/gallery_9.jpg', text: 'تشيناي\nChennai' },
   { image: '/gallery/bagdad.png', text: 'بغداد\nBaghdad' },
+  { image: '/gallery/home/gallery_10.jpg', text: 'عين حورس\nAin Horus - Eye of Horus' },
+  { image: '/gallery/home/gallery_11.jpg', text: 'يا دنيا انسينا\nYa Donya Ensina - O World, Forget Us' },
 ]
 
 const CIRCULAR_GALLERY_BASE_PROPS = {
@@ -168,6 +171,41 @@ export default function App() {
             "Design Systems I built" and Recognition. Top padding picks up
             the navbar clearance the old hero used to provide. */}
         <div id="work" style={{ width: '100%', maxWidth: CONTENT_WIDTH, margin: '0 auto', padding: isMobile ? `9rem ${sidePad} 0` : `11rem ${sidePad} 0`, scrollMarginTop: '130px' }}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.5, ease: MOTION.easeArray }}
+            style={{ marginBottom: isMobile ? '2.5rem' : '4rem' }}
+          >
+            <span style={{ fontFamily: FONTS.body, fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#64748b' }}>
+              Clarity
+            </span>
+            <h2 style={{
+              margin: '0.5rem 0 0 0',
+              fontFamily: FONTS.display,
+              fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
+              fontWeight: 700,
+              letterSpacing: '-0.01em',
+              color: isDarkMode ? '#f5f5f5' : '#0f172a',
+            }}>
+              My work at Clarity RCM
+            </h2>
+          </motion.div>
+          <div style={{ marginBottom: isMobile ? '5rem' : '9rem' }}>
+            <WorkCard
+              image={GATED_CASE.image}
+              imageAspect="16 / 9"
+              title={GATED_CASE.title}
+              points={[...GATED_CASE.points]}
+              onClick={() => navigate(GATED_CASE.path)}
+              dark={isDarkMode}
+              index={0}
+              locked
+              hoverLabel="NDA file · Enter code"
+            />
+          </div>
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

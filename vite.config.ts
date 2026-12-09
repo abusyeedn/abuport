@@ -322,6 +322,44 @@ const sendMailPlugin = () => ({
   }
 })
 
+const caseUnlockPlugin = () => ({
+  name: 'case-unlock',
+  configureServer(server: any) {
+    server.middlewares.use((req: any, res: any, next: any) => {
+      if (req.url !== '/api/case-unlock') return next()
+      res.setHeader('Content-Type', 'application/json')
+      res.setHeader('Cache-Control', 'no-store')
+      if (req.method !== 'POST') {
+        res.statusCode = 405
+        return res.end(JSON.stringify({ error: 'method_not_allowed' }))
+      }
+      let body = ''
+      req.on('data', (chunk: any) => (body += chunk))
+      req.on('end', async () => {
+        try {
+          // Same untracked-env approach as the other dev proxies: process env first, then .env.local.
+          if (!process.env.CASE_STUDY_PIN) {
+            try {
+              const envContent = fs.readFileSync(path.resolve(__dirname, '.env.local'), 'utf-8')
+              const match = envContent.match(/^CASE_STUDY_PIN=["']?([^"'\r\n]+)/m)
+              if (match) process.env.CASE_STUDY_PIN = match[1]
+            } catch (_) { }
+          }
+          const { code } = JSON.parse(body || '{}')
+          const mod = await server.ssrLoadModule('/api/_caseStudy.ts')
+          const ip = req.socket?.remoteAddress || 'local'
+          const result = await mod.unlock(code, ip)
+          res.statusCode = result.status
+          res.end(JSON.stringify(result.body))
+        } catch (e) {
+          res.statusCode = 500
+          res.end(JSON.stringify({ error: 'server_error' }))
+        }
+      })
+    })
+  }
+})
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -329,7 +367,8 @@ export default defineConfig({
     tailwindcss(),
     chatPlugin(),
     layoutSaverPlugin(),
-    sendMailPlugin()
+    sendMailPlugin(),
+    caseUnlockPlugin()
   ],
   server: {
     proxy: {

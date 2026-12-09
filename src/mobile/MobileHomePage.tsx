@@ -18,6 +18,7 @@
  */
 import { useNavigate } from 'react-router-dom'
 import { Icon } from '@iconify/react'
+import { GATED_CASE } from '../data/gatedCase'
 import { FONTS, TYPE, MOBILE_TYPE, COLORS } from '../theme'
 import { KYNHOOD_CASE_STUDY_CARDS, KYNHOOD_DESIGN_SYSTEM_CARDS, KYNHOOD_VIBE_CODED_CARDS } from '../components/KynhoodBentoCards'
 import ExpertiseSection from '../components/ExpertiseSection'
@@ -38,6 +39,8 @@ const GALLERY_ITEMS = [
   { image: '/gallery/home/gallery_8.jpg', text: 'لو في\nLaw Fi - If only' },
   { image: '/gallery/home/gallery_9.jpg', text: 'تشيناي\nChennai' },
   { image: '/gallery/bagdad.png', text: 'بغداد\nBaghdad' },
+  { image: '/gallery/home/gallery_10.jpg', text: 'عين حورس\nAin Horus - Eye of Horus' },
+  { image: '/gallery/home/gallery_11.jpg', text: 'يا دنيا انسينا\nYa Donya Ensina - O World, Forget Us' },
 ]
 
 function slugify(title: string) {
@@ -57,14 +60,19 @@ function SectionEyebrow({ children }: { children: string }) {
  *  A couple of cards (e.g. "Notify") use a video as their cover, not an
  *  image - rendering those through a plain <img> is why their thumbnail
  *  never loaded; this matches desktop's WorkCard video/image branch. */
-function MobileWorkCard({ image, imageFit, imageAspect = '4 / 3', title, description, points, onClick }: { image: string; imageFit?: 'cover' | 'contain'; imageAspect?: string; title: string; description?: string; points?: string[]; onClick: () => void }) {
+function MobileWorkCard({ image, imageFit, imageAspect = '4 / 3', title, description, points, onClick, locked = false }: { image: string; imageFit?: 'cover' | 'contain'; imageAspect?: string; title: string; description?: string; points?: string[]; onClick: () => void; locked?: boolean }) {
   const isVideo = image.endsWith('.mp4') || image.endsWith('.mov') || image.endsWith('.webm')
   return (
     <button
       onClick={onClick}
       style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', background: 'none', border: 'none', padding: 0, margin: 0, textAlign: 'left', cursor: 'pointer' }}
     >
-      <div style={{ width: '100%', aspectRatio: imageAspect, borderRadius: 14, overflow: 'hidden', background: '#eceae4' }}>
+      <div style={{ position: 'relative', width: '100%', aspectRatio: imageAspect, borderRadius: 14, overflow: 'hidden', background: '#eceae4' }}>
+        {locked && (
+          <span style={{ position: 'absolute', top: 10, right: 10, display: 'inline-flex', alignItems: 'center', gap: 5, padding: '5px 10px', borderRadius: 999, background: 'rgba(255,255,255,0.95)', color: '#0f172a', fontFamily: FONTS.body, fontSize: MOBILE_TYPE['3xs'], fontWeight: 600, boxShadow: '0 2px 8px rgba(15,23,42,0.12)' }}>
+            <Icon icon="solar:lock-outline" width={12} /> Locked
+          </span>
+        )}
         {isVideo ? (
           <video src={image} autoPlay loop muted playsInline style={{ width: '100%', height: '100%', objectFit: imageFit || 'cover', display: 'block' }} />
         ) : (
@@ -108,6 +116,22 @@ export default function MobileHomePage() {
           description (MobileHero) moved down to sit right above the Kynhood
           cover image, between Design Systems and Recognition. */}
       <div id="work" style={{ padding: `4rem ${sidePad} 0`, scrollMarginTop: '76px' }}>
+        <div style={{ marginBottom: '2rem' }}>
+          <SectionEyebrow>Clarity</SectionEyebrow>
+          <h2 style={{ margin: '0.5rem 0 0 0', fontFamily: FONTS.display, fontSize: MOBILE_TYPE.xl, fontWeight: 700, letterSpacing: '-0.01em', color: COLORS.textPrimary }}>
+            My work at Clarity RCM
+          </h2>
+        </div>
+        <div style={{ marginBottom: '4rem' }}>
+          <MobileWorkCard
+            image={GATED_CASE.image}
+            imageAspect="16 / 9"
+            title={GATED_CASE.title}
+            points={[...GATED_CASE.points]}
+            onClick={() => navigate(GATED_CASE.path)}
+            locked
+          />
+        </div>
         <div style={{ marginBottom: '2rem' }}>
           <SectionEyebrow>Kynhood</SectionEyebrow>
           <h2 style={{ margin: '0.5rem 0 0 0', fontFamily: FONTS.display, fontSize: MOBILE_TYPE.xl, fontWeight: 700, letterSpacing: '-0.01em', color: COLORS.textPrimary }}>

@@ -13,14 +13,23 @@ function renderBoldedDescription(text: string) {
 }
 
 // Simple, static timeline - no admin/editing UI. To update, just edit this
-// array directly: { date, title, subtitle?, description? }. Sorted newest
+// array directly: { date, title, subtitle?, points? }. Sorted newest
 // to oldest (add new entries at the top), pulled from the same facts as
 // ResumePage.tsx / api/chat.ts.
-const TIMELINE: { date: string; title: string; subtitle?: string; description?: string }[] = [
+const TIMELINE: { date: string; title: string; subtitle?: string; points?: string[] }[] = [
   {
     date: 'Now',
     title: 'Looking for a job',
     subtitle: 'Actively looking for opportunities, can join immediately',
+  },
+  {
+    date: 'Oct 2026',
+    title: 'Product Designer, Clarity RCM',
+    subtitle: 'Chennai · Oct – Dec 2026',
+    points: [
+      'Designed and prototyped a custom rules builder that lets users set their own conditions to automatically tag claim responses, and handed a working prototype to the development team',
+      'Learned revenue cycle management workflows and proposed design ideas to simplify them, such as denial alerts that help billing teams spot problem claims and act on them quickly',
+    ],
   },
   {
     date: 'Jul 2026',
@@ -36,7 +45,12 @@ const TIMELINE: { date: string; title: string; subtitle?: string; description?: 
     date: 'Jun 2024',
     title: 'Product Designer, Kynhood',
     subtitle: 'Chennai',
-    description: "Took the Events feature from a blank page to a live product across web, mobile, and the operator portal. Crossed Rs. 15 Cr+ GMV in 14 months and pushed retention from 10% to 31%. Built and maintained the design system across all three platforms.",
+    points: [
+      'Built the Events feature from scratch across web, mobile and operator portal',
+      'Rs. 15 Cr+ GMV in 14 months',
+      'Retention up from 10% to 31%',
+      'Built and maintained the design system',
+    ],
   },
   {
     date: '2024',
@@ -47,7 +61,10 @@ const TIMELINE: { date: string; title: string; subtitle?: string; description?: 
     date: 'Feb 2024',
     title: 'UX Design Intern, Spaarks',
     subtitle: 'Remote',
-    description: 'Set up a computational design system from zero, component structure, visual language, and a style guide, so the team finally had one place to pull from instead of guessing. Worked across the full product cycle too, PRDs, research, usability testing, competitor analysis.',
+    points: [
+      'Set up a design system from zero',
+      'Worked on PRDs, research, usability testing and competitor analysis',
+    ],
   },
   {
     date: 'Sep 2022',
@@ -58,7 +75,11 @@ const TIMELINE: { date: string; title: string; subtitle?: string; description?: 
     date: 'Feb 2022',
     title: 'UX Design Intern, Cloud Counselage',
     subtitle: 'Remote',
-    description: 'Took early ownership of an early-stage product and shipped an MVP independently using Framer and Wix, wireframes all the way to a live, clickable product. This is where the fundamentals stuck, information architecture, interaction design, typography, colour theory, grid systems, spacing.',
+    points: [
+      'Owned an early-stage product',
+      'Shipped an MVP with Framer and Wix, from wireframes to live',
+      'Learned IA, interaction design, typography and colour theory',
+    ],
   },
   {
     date: 'Nov 2021',
@@ -69,7 +90,10 @@ const TIMELINE: { date: string; title: string; subtitle?: string; description?: 
     date: '2020',
     title: 'B.Tech - Artificial Intelligence & Data Science',
     subtitle: 'Sri Manakula Vinayagar Engineering College',
-    description: 'Started a B.Tech in AI & Data Science, the technical foundation that later shaped a design practice built around data-driven decisions and AI-assisted prototyping.',
+    points: [
+      'Started B.Tech in AI & Data Science',
+      'Built the base for data-driven, AI-assisted design',
+    ],
   },
 ]
 
@@ -85,7 +109,7 @@ export default function TimelinePage() {
   return (
     <div style={{ minHeight: '100vh', width: '100%', background: '#F8F6F3' }}>
       <div style={{ width: '100%', maxWidth: 1240, margin: '0 auto', padding: isMobile ? '2rem 1.25rem 4rem' : '11.5rem 2rem 8rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: isTablet ? '1fr' : '1fr 1fr', gap: isTablet ? '5rem' : '4rem', alignItems: 'start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: isTablet ? '1fr' : '1fr 1fr', gap: isTablet ? '5rem' : '8rem', alignItems: 'start' }}>
 
           {/* Left column - Timeline */}
           <div>
@@ -135,10 +159,12 @@ export default function TimelinePage() {
                       {item.subtitle}
                     </span>
                   )}
-                  {item.description && (
-                    <p style={{ margin: '0.75rem 0 0', fontFamily: FONTS.body, fontSize: isMobile ? MOBILE_TYPE.base : '0.95rem', lineHeight: 1.65, color: '#3a463f', maxWidth: 560 }}>
-                      {item.description}
-                    </p>
+                  {item.points && (
+                    <ul style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem', listStyle: 'disc', listStylePosition: 'outside', fontFamily: FONTS.body, fontSize: isMobile ? MOBILE_TYPE.base : '0.95rem', lineHeight: 1.6, color: '#3a463f', maxWidth: 560 }}>
+                      {item.points.map((point) => (
+                        <li key={point} style={{ display: 'list-item', marginBottom: '0.4rem' }}>{point}</li>
+                      ))}
+                    </ul>
                   )}
                 </motion.div>
               ))}

@@ -43,6 +43,7 @@
   const WritingDetailPage = lazy(() => import('./pages/WritingDetailPage.tsx'))
   const OldCaseStudiesPage = lazy(() => import('./pages/OldCaseStudiesPage.tsx'))
   const MentorsPage = lazy(() => import('./pages/MentorsPage.tsx'))
+  const GatedCasePage = lazy(() => import('./pages/GatedCasePage.tsx'))
   const BrandGuidePage = lazy(() => import('./pages/BrandGuidePage.tsx'))
   const BrandGuideDetailPage = lazy(() => import('./pages/BrandGuideDetailPage.tsx'))
   // GlobalEditor / EditModeToggle removed from the render tree - Edit Mode is
@@ -166,6 +167,7 @@
               <Route path="/writings/:slug" element={<PageTransition><WritingDetailPage /></PageTransition>} />
               <Route path="/old-case-studies" element={<PageTransition><OldCaseStudiesPage /></PageTransition>} />
               <Route path="/mentors" element={<PageTransition><MentorsPage /></PageTransition>} />
+              <Route path="/case/rules-builder" element={<PageTransition><GatedCasePage /></PageTransition>} />
               <Route path="/brand-guide" element={<PageTransition><BrandGuidePage /></PageTransition>} />
               <Route path="/brand-guide/:slug" element={<PageTransition><BrandGuideDetailPage /></PageTransition>} />
             </Routes>
@@ -218,6 +220,7 @@
             <Route path="/" element={<MobileHomePage />} />
             <Route path="/timeline" element={<TimelinePage />} />
             <Route path="/mentors" element={<MentorsPage />} />
+            <Route path="/case/rules-builder" element={<GatedCasePage />} />
             <Route path="/writings" element={<WritingsPage />} />
             <Route path="/writings/:slug" element={<WritingDetailPage />} />
             <Route path="/old-case-studies" element={<OldCaseStudiesPage />} />
